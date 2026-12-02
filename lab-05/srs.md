@@ -1,12 +1,11 @@
-# ITC Club Hub Â· Software Requirements Specification (SRS)
-Standard: ISO/IEC/IEEE 29148:2018 Systems and Software Engineering â€” Life Cycle Processes â€” Requirements Engineering
+# ITC Club Hub · Software Requirements Specification (SRS)
+Standard: ISO/IEC/IEEE 29148:2018 Systems and Software Engineering — Life Cycle Processes — Requirements Engineering
 
 ## Document History
 | Version | Date | Author | Description of Change |
 | :---: | :---: | :--- | :--- |
-| **0.1** | 2026-11-14 | Sok Dara | Initial draft synthesized from requirements.md and user-stories.md |
-| **1.0** | 2026-11-14 | Team I2-ISE | Baselined version 1.0 post peer-review and client agreement |
-| **1.1** | 2026-11-21 | Team I2-ISE | Incorporated CR-001 (explicit cancellation deadline timestamp and countdown display) post prototype validation |
+| **0.1** | 2026-11-14 | Sok Thida | Initial draft synthesized from `requirements.md` and `user-stories.md` |
+| **1.0** | 2026-11-14 | Team Santa | Baselined version 1.0 after resolving all 8 peer-review findings from Team I2-ISE |
 
 ---
 
@@ -45,10 +44,10 @@ ITC Club Hub replaces unorganized social media posts and manual paper sign-up sh
 ---
 
 ## 2. References
-1. *ISO/IEC/IEEE 29148:2018* â€” Requirements Engineering.
-2. *ISO/IEC 25010:2011* â€” Systems and Software Quality Requirements and Evaluation (SQuaRE).
-3. *ITC Club Hub Architecture Decision Record (ADR-001)* â€” `lab02/adr-001-application-type.md`.
-4. *ITC Club Hub Personal Data Inventory* â€” `lab03/data-inventory.md`.
+1. *ISO/IEC/IEEE 29148:2018* — Requirements Engineering.
+2. *ISO/IEC 25010:2011* — Systems and Software Quality Requirements and Evaluation (SQuaRE).
+3. *ITC Club Hub Architecture Decision Record (ADR-001)* — `lab02/adr-001-application-type.md`.
+4. *ITC Club Hub Personal Data Inventory* — `lab03/data-inventory.md`.
 
 ---
 
@@ -62,77 +61,84 @@ ITC Club Hub replaces unorganized social media posts and manual paper sign-up sh
 
 * **FR-01: Chronological Event Display**  
   The system shall display upcoming events sorted in ascending chronological order by event start time, excluding events whose start time is prior to the current system time.  
-  *Priority:* Must Â· *Source:* UR-01, N-01 Â· *Verification:* Automated Unit Test
+  *Priority:* Must · *Source:* UR-01, N-01 · *Verification:* Test
 
 * **FR-02: Seat Reservation**  
   The system shall create a registration record with status `Registered` and decrement the remaining seat count when a valid student registers for an open event.  
-  *Priority:* Must Â· *Source:* UR-02, N-02 Â· *Verification:* Automated Integration Test
+  *Priority:* Must · *Source:* UR-02, N-02 · *Verification:* Test
 
 * **FR-03: Capacity Limit Enforcement (Business Rule 1)**  
   The system shall reject any registration attempt for an event whose confirmed registrations equal or exceed its maximum defined capacity.  
-  *Priority:* Must Â· *Source:* UR-05, N-07 Â· *Verification:* Automated Boundary Test
+  *Priority:* Must · *Source:* UR-05, N-07 · *Verification:* Test
 
 * **FR-04: Duplicate Registration Rejection (Business Rule 2)**  
   The system shall reject any registration attempt if a record containing the identical `eventId` and `studentId` already exists.  
-  *Priority:* Must Â· *Source:* UR-02, N-08 Â· *Verification:* Automated Unit Test
+  *Priority:* Must · *Source:* UR-02, N-08 · *Verification:* Test
 
 * **FR-05: Valid Registration Cancellation (Business Rule 3A)**  
   The system shall cancel an active registration and increment available capacity by 1 if the cancellation timestamp is at least 24 hours prior to event start time.  
-  *Priority:* Must Â· *Source:* UR-03, N-04 Â· *Verification:* Automated Boundary Test
+  *Priority:* Must · *Source:* UR-03, N-04 · *Verification:* Test
 
 * **FR-06: Late Cancellation Rejection (Business Rule 3B)**  
   The system shall reject any cancellation attempt if the cancellation timestamp is less than 24 hours prior to event start time, maintaining status as `Registered`.  
-  *Priority:* Must Â· *Source:* UR-03, N-09 Â· *Verification:* Automated Boundary Test
+  *Priority:* Must · *Source:* UR-03, N-09 · *Verification:* Test
 
 * **FR-07: Past Event Rejection (Business Rule 4)**  
   The system shall reject registration requests for events whose start timestamp is less than or equal to the current system time.  
-  *Priority:* Must Â· *Source:* UR-01, N-02 Â· *Verification:* Automated Unit Test
+  *Priority:* Must · *Source:* UR-01, N-02 · *Verification:* Test
 
 * **FR-08: Approved Club Gatekeeper (Business Rule 5)**  
   The system shall permit event publication exclusively to clubs whose administrative approval status is `Approved`.  
-  *Priority:* Must Â· *Source:* UR-08, N-14 Â· *Verification:* Automated Integration Test
+  *Priority:* Must · *Source:* UR-08, N-14 · *Verification:* Test
 
 * **FR-09: Attendance Recording**  
   The system shall record attendee check-in at the door by transitioning ticket status from `Registered` to `CheckedIn` with a recorded timestamp.  
-  *Priority:* Must Â· *Source:* UR-06, N-10 Â· *Verification:* Automated Integration Test
+  *Priority:* Must · *Source:* UR-06, N-10 · *Verification:* Test
 
 * **FR-10: Anti-Passback Ticket Fraud Prevention**  
   The system shall reject any check-in attempt using a ticket ID whose status is already `CheckedIn`.  
-  *Priority:* Must Â· *Source:* UR-06, N-12 Â· *Verification:* Automated Unit Test
+  *Priority:* Must · *Source:* UR-06, N-12 · *Verification:* Test
 
 * **FR-11: Offline Check-In Queuing**  
   The system shall queue check-in transactions in a local offline buffer when disconnected and synchronize them idempotently upon reconnection.  
-  *Priority:* Must Â· *Source:* UR-07, N-11 Â· *Verification:* Automated Integration Test
+  *Priority:* Must · *Source:* UR-07, N-11 · *Verification:* Test
 
 * **FR-12: Anonymized Administrative Reporting**  
   The system shall generate monthly participation reports containing aggregate attendee counts per club while excluding individual student IDs, names, and contact details.  
-  *Priority:* Must Â· *Source:* UR-09, N-15 Â· *Verification:* Inspection & Test
+  *Priority:* Must · *Source:* UR-09, N-15 · *Verification:* Inspection
 
 * **FR-13: Reminders Consent Management**  
-  The system shall maintain email and SMS reminder options as disabled by default, activating alerts only upon explicit opt-in and purging numbers upon consent withdrawal.  
-  *Priority:* Should Â· *Source:* UR-04, N-05 Â· *Verification:* Automated Unit Test
+  The system shall maintain email and SMS reminder options as disabled by default, activating alerts only upon explicit opt-in and purging phone numbers upon consent withdrawal.  
+  *Priority:* Should · *Source:* UR-04, N-05 · *Verification:* Test
 
 ### 3.3 Usability Requirements
 * **NFR-01: First-Time Registration Speed**  
-  A first-time student user shall complete event registration in less than 60 seconds without operational guidance.
+  A first-time student user shall complete event registration in less than 60 seconds without operational guidance.  
+  *Source:* Lab-02 QAS-2 · *Verification:* Demonstration
 
 ### 3.4 Performance Efficiency Requirements
 * **NFR-02: Check-In Transaction Latency**  
-  The system shall validate and confirm a door check-in in less than 1.0 second for at least 95% of transactions under a load of 100 students arriving within 10 minutes.
+  The system shall validate and confirm a door check-in in less than 1.0 second for at least 95% of transactions under a load of 100 students arriving within 10 minutes.  
+  *Source:* Lab-02 QAS-1 · *Verification:* Test
 
 ### 3.5 Reliability & Availability Requirements
 * **NFR-03: Zero-Data-Loss Offline Operation**  
-  The system shall execute door check-ins during complete network absence with 0% transaction data loss.
+  The system shall execute door check-ins during complete network absence with 0% transaction data loss.  
+  *Source:* UR-07, N-11 · *Verification:* Test
 * **NFR-04: Crash Recovery**  
-  The system shall preserve database integrity during unexpected process termination, recovering to the last valid transaction within 5 seconds.
+  The system shall preserve database integrity during unexpected process termination, recovering to the last valid transaction within 5 seconds.  
+  *Source:* Lab-02 QAS-3 · *Verification:* Test
 
 ### 3.6 Security & Privacy Requirements
 * **NFR-05: Personal Data Masking**  
-  The system shall mask student IDs in console output (`Student{id=e2******7}`) and exclude student email and phone numbers from general event logs.
+  The system shall mask student IDs in console output (`Student{id=e2******7}`) and exclude student email and phone numbers from general event logs.  
+  *Source:* Lab-03 Data Inventory · *Verification:* Inspection
 * **NFR-06: Principle of Data Minimization**  
-  The system shall collect only student ID, name, and email for registration, treating phone numbers as strictly optional.
+  The system shall collect only student ID, name, and email for registration, treating phone numbers as strictly optional.  
+  *Source:* Lab-03 Data Inventory, C1 · *Verification:* Inspection
 * **NFR-07: Right to Erasure / Immediate Consent Purge**  
-  Upon withdrawal of SMS reminder consent, the system shall purge the student's phone number from active memory and storage within 1.0 second.
+  Upon withdrawal of SMS reminder consent, the system shall purge the student's phone number from active memory and storage within 1.0 second.  
+  *Source:* Lab-03 Data Inventory, N-05 · *Verification:* Test
 
 ### 3.7 Design & Environmental Constraints
 * **CON-01:** The core domain logic shall be implemented in C++20 without proprietary third-party GUI dependencies.
@@ -145,20 +151,40 @@ ITC Club Hub replaces unorganized social media posts and manual paper sign-up sh
 | Requirement ID | Verification Method | Verification Procedure |
 | :---: | :---: | :--- |
 | **FR-01** | Test | Execute unit test comparing output list order with known event timestamp sequence. |
-| **FR-02** | Test | Submit valid registration; inspect CSV output to confirm count increment. |
-| **FR-03** | Test | Inject registration for event at capacity limit; assert `std::invalid_argument` thrown. |
+| **FR-02** | Test | Submit valid registration; inspect CSV output to confirm count decrement and `Registered` status. |
+| **FR-03** | Test | Inject registration for event at capacity limit; assert rejection error thrown. |
 | **FR-04** | Test | Submit duplicate student ID to registered event; assert rejection error message returned. |
-| **FR-05** | Test | Execute cancellation at $t_{\text{start}} - 24.0\text{h}$; assert status becomes `Cancelled`. |
-| **FR-06** | Test | Execute cancellation at $t_{\text{start}} - 23.99\text{h}$; assert rejection and status unchanged. |
-| **FR-07** | Test | Submit registration for timestamp $t_{\text{start}} \le t_{\text{now}}$; assert rejection. |
-| **FR-08** | Test | Attempt event publication from unapproved club; assert authorization failure. |
+| **FR-05** | Test | Execute cancellation at `t_start - 24.0h`; assert status becomes `Cancelled`. |
+| **FR-06** | Test | Execute cancellation at `t_start - 23.99h`; assert rejection and status remains `Registered`. |
+| **FR-07** | Test | Submit registration for timestamp `t_start <= t_now`; assert rejection. |
+| **FR-08** | Test | Attempt event publication from `Pending` or `Rejected` club; assert authorization failure. |
 | **FR-09** | Test | Scan valid ticket ID; verify ticket status transitions to `CheckedIn`. |
-| **FR-10** | Test | Rescan already checked-in ticket ID; assert duplicate check-in alarm raised. |
-| **FR-11** | Test | Disconnect network; execute 10 check-ins; reconnect; assert 10 synchronized records. |
-| **FR-12** | Inspection | Inspect monthly report CSV; confirm absence of student name, ID, or phone columns. |
+| **FR-10** | Test | Rescan already checked-in ticket ID; assert duplicate check-in rejection. |
+| **FR-11** | Test | Disconnect network; execute 10 check-ins; reconnect; assert 10 synchronized records without duplicates. |
+| **FR-12** | Inspection | Inspect monthly report CSV; confirm absence of student name, ID, email, and phone columns. |
 | **FR-13** | Test | Toggle SMS consent off; assert `Student.phone().has_value() == false`. |
-| **NFR-01** | Demonstration | Time 5 novice students registering via CLI; compute average time ($\le 60\text{s}$). |
-| **NFR-02** | Test | Benchmark 100 check-in calls in automated harness; assert 95th percentile $< 1.0\text{s}$. |
+| **NFR-01** | Demonstration | Time 5 novice students registering via CLI; compute average time (`<= 60s`). |
+| **NFR-02** | Test | Benchmark 100 check-in calls in automated harness; assert 95th percentile `< 1.0s`. |
 | **NFR-03** | Test | Simulate network failure during check-in burst; confirm 100% queue retention. |
-| **NFR-04** | Test | Send `SIGKILL` during write cycle; reboot and verify CSV parse validity. |
-| **NFR-05** | Inspection | Scan terminal logs with regular expressions; verify zero raw student IDs or emails. |
+| **NFR-04** | Test | Send `SIGKILL` during write cycle; restart and verify CSV parse validity within 5 seconds. |
+| **NFR-05** | Inspection | Scan terminal logs with regular expressions; verify zero raw student IDs, emails, or phones. |
+| **NFR-06** | Inspection | Inspect registration form/CLI inputs; confirm registration succeeds with phone omitted. |
+| **NFR-07** | Test | Withdraw SMS consent; verify phone field is purged from memory and CSV within `1.0s`. |
+| **CON-01** | Inspection | Inspect `CMakeLists.txt` and source files; confirm C++20 standard and zero GUI dependencies. |
+| **CON-02** | Inspection | Run `cmake --build build && ctest` to confirm CMake 3.28+ and GoogleTest execution. |
+
+---
+
+## 5. Appendices
+
+### 5.1 Assumptions
+* All ITC students possess a unique, valid university Student ID (`eYYYYNNNN`).
+* System clocks on organiser devices are synchronized within ±1 minute of local ITC time (`UTC+7`) for 24-hour cancellation enforcement.
+* All club events hosted through Version 1.0 are free of charge.
+
+### 5.2 Domain Glossary
+* **`Club` / `ClubStatus`:** A student organization with lifecycle states `Pending`, `Approved`, or `Rejected`.
+* **`Event`:** A scheduled campus activity with title, start date/time, location, capacity, and description.
+* **`Student`:** An ITC student identified by Student ID, name, email, and optional phone number.
+* **`Registration` / `RegistrationStatus`:** A student's booking for an event with states `Registered`, `Cancelled`, `CheckedIn`, or `Waitlisted`.
+* **`RegistrationService`:** Core domain service exposing `registerStudent`, `cancel`, and `checkIn`.
